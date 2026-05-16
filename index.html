@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gemini Alpha Pro - Android V2.1</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #080b11;
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .app-card {
+            width: 100%;
+            max-width: 420px;
+            background: #0f141c;
+            border-radius: 20px;
+            border: 1px solid #1e293b;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+            padding: 24px;
+            margin-top: 8px;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 16px;
+        }
+
+        .app-header .brand {
+            font-size: 14px;
+            font-weight: 800;
+            color: #f59e0b;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .app-header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 4px;
+        }
+
+        .app-header .subtitle {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 11px;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            background: #161b26;
+            border: 1px solid #2d3748;
+            border-radius: 12px;
+            padding: 16px;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            -webkit-appearance: none;
+        }
+
+        .di-container {
+            display: table;
+            width: 100%;
+        }
+
+        .di-cell-sinal {
+            display: table-cell;
+            width: 25%;
+            padding-right: 8px;
+        }
+
+        .di-cell-valor {
+            display: table-cell;
+            width: 75%;
+        }
+
+        .input-group select {
+            text-align: center;
+            background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            padding-right: 24px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #f59e0b;
+            background: #1c2331;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+            transition: transform 0.1s ease, opacity 0.2s ease;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+
+        .result-container {
+            margin-top: 24px;
+            background: #090d14;
+            border-radius: 16px;
+            border: 1px solid #1e293b;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .result-label {
+            font-size: 11px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .result-price {
+            font-size: 38px;
+            font-weight: 800;
+            color: #10b981;
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .bg-neutral { color: #94a3b8; background: rgba(30, 41, 59, 0.6); border: 1px solid #334155; }
+        .bg-buy { color: #10b981; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); }
+        .bg-sell { color: #ef4444; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+        .app-footer {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #475569;
+            text-align: center;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-card">
+    <div class="app-header">
+        <div class="brand">Gemini Quant Lab</div>
+        <h1>App Arbitragem v2.1</h1>
+        <div class="subtitle">Swing Trade &bull; BBAS3</div>
+    </div>
+
+    <div class="input-group">
+        <label for="preco_tela">Preço Atual de Tela (R$)</label>
+        <input type="number" id="preco_tela" step="0.01" inputmode="decimal" value="20.76" placeholder="0.00">
+    </div>
+
+    <div class="input-group">
+        <label for="variacao_di">Variação do DI na Grade</label>
+        <div class="di-container">
+            <div class="di-cell-sinal">
+                <select id="sinal_di">
+                    <option value="mais" selected>+</option>
+                    <option value="menos">-</option>
+                </select>
+            </div>
+            <div class="di-cell-valor">
+                <input type="number" id="variacao_di" step="0.01" inputmode="decimal" value="2.18" placeholder="0.00">
+            </div>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>Beta Fixo de Matriz (BBAS3)</label>
+        <input type="text" value="1.15" readonly style="background: #090d14; color: #475569; border-color: #1e293b;">
+    </div>
+
+    <button class="btn-submit" onclick="calcularArbitragem()">Calcular Justo</button>
+
+    <div class="result-container">
+        <div class="result-label">Preço Alvo de Equilíbrio</div>
+        <div class="result-price" id="res_preco">R$ 20,24</div>
+        <div id="res_badge" class="badge bg-neutral">Aguardando Dados</div>
+    </div>
+
+    <div class="app-footer">
+        Desenvolvido para Operações de Foco e Redução de Ansiedade.<br>
+        <strong>Correção:</strong> Sincronização do botão de cálculo ativada.
+    </div>
+</div>
+
+<script>
+    function calcularArbitragem() {
+        const precoTela = parseFloat(document.getElementById('preco_tela').value);
+        let variacaoDI = parseFloat(document.getElementById('variacao_di').value);
+        const sinal = document.getElementById('sinal_di').value;
+        const beta = 1.15;
+
+        if (isNaN(precoTela) || isNaN(variacaoDI)) {
+            alert('Por favor, preencha os campos com valores válidos.');
+            return;
+        }
+
+        // Ajusta matematicamente o valor com base no sinal selecionado (+ ou -)
+        if (sinal === 'menos') {
+            variacaoDI = -Math.abs(variacaoDI);
+        } else {
+            variacaoDI = Math.abs(variacaoDI);
+        }
+
+        // Executa a fórmula de desconto/prêmio do DI
+        const precoJusto = precoTela * (1 - ((variacaoDI / 100) * beta));
+
+        // Atualiza o resultado na tela imediatamente
+        document.getElementById('res_preco').innerText = 'R$ ' + precoJusto.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        // Atualiza a cor e o texto do badge indicador
+        const badge = document.getElementById('res_badge');
+        if (variacaoDI > 0.5) {
+            badge.innerText = 'Distorção: Venda Ativa';
+            badge.className = 'badge bg-sell';
+        } else if (variacaoDI < -0.5) {
+            badge.innerText = 'Gatilho: Compra Ativa';
+            badge.className = 'badge bg-buy';
+        } else {
+            badge.innerText = 'Grade em Equilíbrio';
+            badge.className = 'badge bg-neutral';
+        }
+    }
+
+    // Roda automaticamente na abertura do app
+    window.onload = calcularArbitragem;
+</script>
+
+</body>
+</html>
